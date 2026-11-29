@@ -109,7 +109,8 @@ public class EmployeeProfile {
     @Column(name = "ifsc_code")
     private String ifscCode;
 
-    @Column(name = "current_address", columnDefinition = "TEXT")
+    @Lob
+    @Column(name = "current_address")
     private String currentAddress;
 
     @Column(name = "current_city")
@@ -121,7 +122,8 @@ public class EmployeeProfile {
     @Column(name = "current_pincode")
     private String currentPincode;
 
-    @Column(name = "permanent_address", columnDefinition = "TEXT")
+    @Lob
+    @Column(name = "permanent_address")
     private String permanentAddress;
 
     @Column(name = "permanent_city")
@@ -133,7 +135,7 @@ public class EmployeeProfile {
     @Column(name = "permanent_pincode")
     private String permanentPincode;
 
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String photo;
 
     @Column(name = "created_at")

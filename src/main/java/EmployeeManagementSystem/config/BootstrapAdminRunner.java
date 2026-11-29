@@ -64,7 +64,7 @@ public class BootstrapAdminRunner implements ApplicationRunner {
         // CHECK SPECIFIC ADMIN USER ID
         // =========================================================
         RegisterEmployee existingAdmin =
-                registerEmployeeRepository.findByUserId(userId);
+                registerEmployeeRepository.findByUserIdIgnoreCase(userId);
 
         if (existingAdmin != null) {
 
@@ -132,7 +132,6 @@ public class BootstrapAdminRunner implements ApplicationRunner {
         System.out.println("       BOOTSTRAP ADMINISTRATOR CREATED");
         System.out.println("====================================================");
         System.out.println("User ID : " + userId);
-        System.out.println("Password: " + password);
         System.out.println("Role    : ADMIN");
         System.out.println("Email   : " + email);
         System.out.println("====================================================");

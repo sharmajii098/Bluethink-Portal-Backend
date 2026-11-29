@@ -27,7 +27,7 @@ public class Department {
     private String departmentName;  // This matches the department column in employee_profiles
 
 
-    @Column(columnDefinition = "TEXT")
+    @Lob
     private String description;
 
     @Column(name = "status")

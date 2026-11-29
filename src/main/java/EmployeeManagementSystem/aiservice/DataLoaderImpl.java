@@ -36,8 +36,12 @@ public class DataLoaderImpl implements DataLoader {
     /// ////////TODO:
     @Override
     public List<Document> loadDocumentsFromPdf() {
+        return loadDocumentsFromPdf(pdfResource);
+    }
 
-        var pdfReader = new PagePdfDocumentReader(pdfResource,
+    @Override
+    public List<Document> loadDocumentsFromPdf(Resource resource) {
+        var pdfReader = new PagePdfDocumentReader(resource,
                 PdfDocumentReaderConfig.builder()
                         .withPageTopMargin(0)
                         .withPageExtractedTextFormatter(ExtractedTextFormatter.builder()

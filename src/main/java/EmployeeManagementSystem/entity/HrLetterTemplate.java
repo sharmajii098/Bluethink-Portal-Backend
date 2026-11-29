@@ -15,7 +15,7 @@ public class HrLetterTemplate {
  @Column(length=80) public String cin;
  @Column(nullable=false,length=120) public String signatoryName;
  @Column(nullable=false,length=120) public String signatoryDesignation;
- @Column(nullable=false,columnDefinition="LONGTEXT") public String body;
+ @Lob @Column(nullable=false) public String body;
  @Column(nullable=false,length=20) public String status="DRAFT";
  @Column(nullable=false,length=80) public String createdBy;
  @Column(length=80) public String approvedBy;

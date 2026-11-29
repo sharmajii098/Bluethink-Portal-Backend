@@ -14,8 +14,8 @@ public class EmployeeLetterRequest {
  private String purpose;
  @Version private Long version;
  private Long templateId;
- @com.fasterxml.jackson.annotation.JsonIgnore @Column(columnDefinition="LONGTEXT") private String preparationInput;
- @com.fasterxml.jackson.annotation.JsonIgnore @Column(columnDefinition="LONGTEXT") private String preparedSnapshot;
+ @Lob @com.fasterxml.jackson.annotation.JsonIgnore private String preparationInput;
+ @Lob @com.fasterxml.jackson.annotation.JsonIgnore private String preparedSnapshot;
  @com.fasterxml.jackson.annotation.JsonIgnore @Column(length=64) private String approvedSnapshotHash;
  @com.fasterxml.jackson.annotation.JsonIgnore @Column(length=64) private String letterSourceFingerprint;
  private String preparedBy;
@@ -34,7 +34,7 @@ public class EmployeeLetterRequest {
  private String reviewerName;
  @Column(length=1500) private String hrComment;
  private String documentReference;
- @Lob @com.fasterxml.jackson.annotation.JsonIgnore @Column(columnDefinition="LONGBLOB") private byte[] issuedPdf;
+ @Lob @com.fasterxml.jackson.annotation.JsonIgnore private byte[] issuedPdf;
  @Column(length=64) private String issuedPdfHash;
  private LocalDateTime reviewedAt;
  private LocalDateTime issuedAt;

@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
@@ -91,7 +92,7 @@ public class RegisterEmployeeImpl implements RegisterEmployeeService {
     public String login(LoginRequest request) {
 
         RegisterEmployee employee =
-                repository.findByUserId(request.getUserId());
+                repository.findByUserIdIgnoreCase(request.getUserId().trim());
 
         if (employee == null) {
             throw new RuntimeException("Invalid username");
@@ -115,10 +116,19 @@ public class RegisterEmployeeImpl implements RegisterEmployeeService {
     }
 
     public RegisterEmployee getEmployeeById(String employeeId){
-        return repository.findByUserId(employeeId);
+        return employeeId == null
+                ? null
+                : repository.findByUserIdIgnoreCase(employeeId.trim());
     }
     @Override
     public List<RegisterEmployee> getUpcomingBirthdays() {
-        return repository.findUpcomingBirthdays();
+        LocalDate today = LocalDate.now();
+        LocalDate end = today.plusDays(7);
+        int startMonthDay = today.getMonthValue() * 100 + today.getDayOfMonth();
+        int endMonthDay = end.getMonthValue() * 100 + end.getDayOfMonth();
+        return repository.findUpcomingBirthdays(
+                startMonthDay,
+                endMonthDay,
+                today.getYear() != end.getYear());
     }
 }

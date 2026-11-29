@@ -81,11 +81,18 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/auth/**", "/api/auth/login", "/api/public/invitations/**", "/api/public/password-reset/**", "/api/error",
-                    "/favicon.ico", "/error", "/webjars/**","/api/ai/**"
+                    "/favicon.ico", "/error", "/webjars/**"
                 ).permitAll()
 
                 // All React account/session endpoints except login require a valid JWT.
                 .requestMatchers("/api/auth/**").authenticated()
+
+                // Policy ingestion is restricted to administrators and HR; chat requires a JWT.
+                .requestMatchers(HttpMethod.POST, "/api/ai/documents/ingest")
+                    .hasAnyRole("ADMIN", "HR")
+                .requestMatchers(HttpMethod.POST, "/api/ai/documents/upload")
+                    .hasAnyRole("ADMIN", "HR")
+                .requestMatchers(HttpMethod.GET, "/api/ai/chat").authenticated()
 
                 // Manager team directory must be matched before the admin/HR employee rule.
                 .requestMatchers(HttpMethod.GET, "/api/employees/team").hasRole("MANAGER")

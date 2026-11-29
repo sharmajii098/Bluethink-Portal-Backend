@@ -7,8 +7,8 @@ public class CalendarConnection {
  @Version public Long version;
  @Column(name="owner_id",nullable=false,length=80) public String ownerId;
  @Column(nullable=false,length=16) public String provider;
- @com.fasterxml.jackson.annotation.JsonIgnore @Column(columnDefinition="TEXT") public String encryptedAccessToken;
- @com.fasterxml.jackson.annotation.JsonIgnore @Column(columnDefinition="TEXT") public String encryptedRefreshToken;
+ @Lob @com.fasterxml.jackson.annotation.JsonIgnore public String encryptedAccessToken;
+ @Lob @com.fasterxml.jackson.annotation.JsonIgnore public String encryptedRefreshToken;
  public OffsetDateTime accessExpiresAt;
  @Column(length=32,nullable=false) public String status="CONNECTED";
  public OffsetDateTime connectedAt;

@@ -13,7 +13,7 @@ public class ApprovedPayrollPolicy {
  @Column(nullable=false,length=7) public String effectiveFrom;
  @Column(length=7) public String effectiveThrough;
  @Column(nullable=false,length=20) public String status="DRAFT";
- @Column(nullable=false,columnDefinition="LONGTEXT") public String policyJson;
+ @Lob @Column(nullable=false) public String policyJson;
  @Column(nullable=false,length=80) public String createdBy;
  @Column(length=80) public String approvedBy;
  public OffsetDateTime createdAt;

@@ -13,7 +13,7 @@ public class UserSession {
 
     private String employeeId;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 2000)
     private String jwtToken;
 
     private Boolean isActive;

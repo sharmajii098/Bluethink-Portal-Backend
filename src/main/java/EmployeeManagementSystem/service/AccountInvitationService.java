@@ -2,6 +2,8 @@ package EmployeeManagementSystem.service;
 
 import EmployeeManagementSystem.entity.*;
 import EmployeeManagementSystem.repository.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.mail.SimpleMailMessage;
@@ -21,6 +23,8 @@ import java.util.HexFormat;
 
 @Service
 public class AccountInvitationService {
+    private static final Logger logger = LoggerFactory.getLogger(AccountInvitationService.class);
+
     private final AccountInvitationRepository invitations;
     private final RegisterEmployeeRepository accounts;
     private final JavaMailSender sender;
@@ -75,8 +79,8 @@ public class AccountInvitationService {
             sender.send(message);
             return true;
         } catch (Exception failure) {
-            // Do not print the token, email body, credentials, or SMTP secrets.
-            System.err.println("Account invitation SMTP delivery failed: " + failure.getClass().getSimpleName());
+            logger.error("Account invitation SMTP delivery failed: {}",
+                    failure.getClass().getSimpleName());
             return false;
         }
     }

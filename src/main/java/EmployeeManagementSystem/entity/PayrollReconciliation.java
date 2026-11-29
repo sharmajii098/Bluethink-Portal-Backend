@@ -9,8 +9,8 @@ public class PayrollReconciliation {
  @Column(nullable=false,length=80) public String employeeUserId;
  @Column(nullable=false,length=7) public String period;
  @Column(nullable=false,length=20) public String status="DRAFT";
- @Column(nullable=false,columnDefinition="LONGTEXT") public String inputJson;
- @Column(nullable=false,columnDefinition="LONGTEXT") public String reportJson;
+ @Lob @Column(nullable=false) public String inputJson;
+ @Lob @Column(nullable=false) public String reportJson;
  @Column(nullable=false,length=64) public String sourceFingerprint;
  @Column(nullable=false,length=80) public String createdBy;
  @Column(length=80) public String approvedBy;

@@ -18,11 +18,11 @@ public class EmployeeDocument {
  @Column(nullable=false) private String status;
  private LocalDate issueDate;
  private LocalDate expiryDate;
- @Column(columnDefinition="TEXT") private String description;
+ @Lob private String description;
  private String uploadedBy;
  private LocalDateTime uploadedAt;
  private String verifiedBy;
  private LocalDateTime verifiedAt;
- @Column(columnDefinition="TEXT") private String reviewComment;
+ @Lob private String reviewComment;
  @PrePersist void created(){ if(uploadedAt==null) uploadedAt=LocalDateTime.now(); if(status==null) status="PENDING"; }
 }

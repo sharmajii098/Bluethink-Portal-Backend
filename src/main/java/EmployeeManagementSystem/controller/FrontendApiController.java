@@ -154,7 +154,7 @@ public class FrontendApiController {
 
     @GetMapping("/employees")
     public List<Map<String, Object>> employees() {
-        return profileRepo.findAll().stream().map(this::profileMap).toList();
+        return profileRepo.findAllWithEmployeeDetails().stream().map(this::profileMap).toList();
     }
 
     @GetMapping("/employees/{id}")
@@ -170,7 +170,7 @@ public class FrontendApiController {
 
     @GetMapping("/employees/reporting-managers")
     public List<Map<String, Object>> reportingManagers() {
-        return employeeRepo.findAll().stream()
+        return employeeRepo.findAllWithEmployeeMapDetails().stream()
                 .filter(e -> e.getRegisterEmployee() != null)
                 .filter(e -> "MANAGER".equals(normalizeRole(e.getRegisterEmployee().getRole())))
                 .map(this::employeeMap)

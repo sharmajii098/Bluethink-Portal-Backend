@@ -6,6 +6,7 @@ import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
 import org.springframework.ai.embedding.EmbeddingResponse;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
@@ -19,6 +20,7 @@ import java.util.Map;
 
 @Component
 @Primary
+@ConditionalOnProperty(prefix = "rag", name = "enabled", havingValue = "true")
 public class JinaEmbeddingModel implements EmbeddingModel {
 
     private final RestClient restClient;

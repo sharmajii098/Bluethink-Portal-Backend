@@ -61,6 +61,15 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     Optional<Employee> findByEmailIgnoreCase(String email);
 
+    @Query("""
+            SELECT DISTINCT e
+            FROM Employee e
+            LEFT JOIN FETCH e.employeeProfile profile
+            LEFT JOIN FETCH e.department department
+            LEFT JOIN FETCH e.registerEmployee account
+            """)
+    List<Employee> findAllWithEmployeeMapDetails();
+
 
     // ============================================================
     // FIND BY REGISTER EMPLOYEE USER ID
@@ -151,10 +160,14 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
     // ============================================================
 
     @Query("""
-            SELECT DISTINCT e
+            SELECT e
             FROM Employee e
-            LEFT JOIN e.employeeProfile p
-            WHERE p.status = 'ACTIVE'
+            WHERE EXISTS (
+                SELECT p.id
+                FROM EmployeeProfile p
+                WHERE p.employee = e
+                  AND p.status = 'ACTIVE'
+            )
             """)
     List<Employee> findAllActiveEmployees();
 

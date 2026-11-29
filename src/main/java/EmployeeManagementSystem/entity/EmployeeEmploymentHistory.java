@@ -45,7 +45,8 @@ public class EmployeeEmploymentHistory {
     @Column(name = "last_drawn_salary", precision = 14, scale = 2)
     private BigDecimal lastDrawnSalary;
 
-    @Column(name = "reason_for_leaving", columnDefinition = "TEXT")
+    @Lob
+    @Column(name = "reason_for_leaving")
     private String reasonForLeaving;
 
     @Column(name = "offer_letter_document_id")

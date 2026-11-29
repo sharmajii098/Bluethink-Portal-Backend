@@ -2,6 +2,7 @@ package EmployeeManagementSystem.repository;
 
 import EmployeeManagementSystem.entity.Employee;
 import EmployeeManagementSystem.entity.EmployeeProfile;
+import EmployeeManagementSystem.entity.Department;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -25,6 +26,15 @@ public interface EmployeeProfileRepository extends JpaRepository<EmployeeProfile
     Optional<EmployeeProfile> findByUserId(String userId);
 
     Optional<EmployeeProfile> findByEmail(String email);
+
+    @Query("""
+            SELECT DISTINCT ep
+            FROM EmployeeProfile ep
+            LEFT JOIN FETCH ep.employee employee
+            LEFT JOIN FETCH employee.reportingManager manager
+            LEFT JOIN FETCH employee.registerEmployee account
+            """)
+    List<EmployeeProfile> findAllWithEmployeeDetails();
 
     List<EmployeeProfile> findByStatus(String status);
 
@@ -58,8 +68,9 @@ public interface EmployeeProfileRepository extends JpaRepository<EmployeeProfile
 
     boolean existsByEmail(String email);
 
-    // ===== Search by department ID using native query =====
-    @Query(value = "SELECT * FROM employee_profiles WHERE department = (SELECT department_name FROM departments WHERE id = :departmentId)", nativeQuery = true)
+    // Keep this query portable across the supported database engines.
+    @Query("SELECT ep FROM EmployeeProfile ep WHERE ep.department = " +
+            "(SELECT d.departmentName FROM Department d WHERE d.id = :departmentId)")
     List<EmployeeProfile> findEmployeeProfilesByDepartmentId(@Param("departmentId") Long departmentId);
 
     @Query("SELECT e FROM EmployeeProfile e WHERE MONTH(e.dob) = MONTH(CURRENT_DATE)")
